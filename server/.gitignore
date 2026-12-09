@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+
+# Build output (TypeScript aanenkil)
+dist/
+build/
+
+# Logs & Cache
+logs/
+*.log
+npm-debug.log*
+.cache/
+
+

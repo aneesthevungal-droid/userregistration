@@ -1,0 +1,261 @@
+/* ===== Wrapper ===== */
+.table-wrapper {
+  width: 100%;
+  width: clamp(200px,98vw,99vw);
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 0.4rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  /* padding: 16px 0; */
+  /* overflow-x: auto ഉപയോഗിക്കരുത് — scrollbar പ്രശ്നം ഉണ്ടാക്കും */
+  overflow: hidden;
+  height: calc(100vh - 90px);
+  max-height:calc(100vh - 90px);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  
+}
+
+/* ===== Base Table ===== */
+.responsive-table {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  font-size: 0.95rem;
+  color: #1e293b;
+  table-layout: fixed; 
+  table-layout: auto;
+}
+.responsive-table th:last-child,
+.responsive-table td:last-child {
+  width: 60px;                 /* ✅ fixed width (ആവശ്യാനുസരണം മാറ്റാം) */
+  min-width: 60px;
+  max-width: 60px;
+  text-align: center;          /* icon center-ൽ */
+  padding: 8px;                /* padding കുറച്ചു */
+  box-sizing: border-box;
+}
+
+.responsive-table thead {
+  background: #dddee4;
+  color: #313942;
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+
+
+}
+.responsive-table th:last-child{
+  color: #dddee4;
+}
+.responsive-table td:last-child{
+   padding: 0.3em;
+}
+.responsive-table td:last-child:hover{
+   background-color:#dddee4 ;
+   font-size: 25px;
+   color: #991b1b94;
+}
+.responsive-table thead tr {
+  display: table-row;
+  width: 100%;
+}
+
+.responsive-table th {
+  display: table-cell;
+  padding: 16px 20px;
+  text-align: left;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+.responsive-table tbody {
+  display: block;                      /* ✅ scroll enable ചെയ്യാൻ block ആക്കണം */
+  overflow-y: auto;                    /* ✅ content overflow → scroll */
+  overflow-x: hidden;
+  flex: 1 1 auto;                      /* ✅ ബാക്കി height മുഴുവൻ */
+  min-height: 0;                       /* ✅ scroll പ്രവർത്തിക്കാൻ നിർബന്ധം */
+  -webkit-overflow-scrolling: touch;
+}
+.responsive-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
+  word-break: break-word;
+}
+.responsive-table tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.responsive-table tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.responsive-table tbody tr:hover {
+  background-color: #f1f5f9;
+  transition: background-color 0.2s ease;
+}
+/* ===== Scrollbar (professional look) ===== */
+.responsive-table tbody::-webkit-scrollbar {
+  width: 3px;
+  height: 20px;
+}
+.responsive-table tbody::-webkit-scrollbar-track {
+  background: #f1f5f9;
+ 
+}
+.responsive-table tbody::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+.responsive-table tbody::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ===== Status Badges ===== */
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+.status-badge.active   { background-color: #dcfce7; color: #166534; }
+.status-badge.away     { background-color: #fef9c3; color: #854d0e; }
+.status-badge.inactive { background-color: #fee2e2; color: #991b1b; }
+
+.td-with-action-cell{
+   display: flex;
+   justify-content: space-between;
+}
+/* ============================================
+   MOBILE CARD STYLE (max-width: 550px)
+   ============================================ */
+@media (max-width: 550px) {
+  .table-wrapper {
+    width: clamp(200px,95vw,98vw);
+    padding: 8px 0;
+    overflow: hidden; 
+    height: auto;
+    max-height: calc(100vh - 120px);
+    box-sizing: border-box;
+  }
+
+  .responsive-table {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    overflow: hidden; /* card shadow clip ആകാതിരിക്കാൻ */
+    table-layout: auto;
+    width: 100%;
+  }
+
+  .responsive-table thead { display: none; }
+  .responsive-table tbody { display: block; }
+   
+  .responsive-table tbody {
+    display: block;
+    overflow-y: auto;                     /* ✅ scroll enable */
+    overflow-x: hidden;
+    flex: 1 1 auto;                       /* ✅ ബാക്കി height മുഴുവൻ */
+    min-height: 0;                        /* ✅ scroll പ്രവർത്തിക്കാൻ നിർബന്ധം */
+    -webkit-overflow-scrolling: touch;
+  }
+  /* Each row → card */
+  .responsive-table tr {
+    display: block;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 16px;
+    padding: 4px 0;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+   
+  }
+
+  /* Each cell → flex row with label + value */
+  .responsive-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;               /* ✅ രണ്ടു സൈഡിലും gap */
+    padding: 12px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    text-align: right;
+    font-size: 0.9rem;
+    width: 100%;              /* ✅ full width */
+    box-sizing: border-box;
+    min-width: 0;
+
+  }
+
+  .responsive-table td:last-child { border-bottom: none; }
+
+  /* Label (left) */
+  .responsive-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 0.8px;
+    text-align: left;
+    flex: 0 0 auto;           /* ✅ fixed label width → alignment ശരിയാകും */
+    margin-right: 0;
+  }
+
+  /* Value (right) */
+  .responsive-table .cell-value {
+    flex: 1 1 auto;
+    text-align: right;        /* ✅ value വലതുവശത്ത് align */
+    word-break: break-word;
+  }
+
+  /* Status badge cell-ൽ value right-ൽ നിൽക്കാൻ */
+  .responsive-table td:last-child {
+    justify-content: space-between;
+  }
+
+  .responsive-table tbody tr:hover { background-color: #ffffff; }
+  .responsive-table tbody tr:nth-child(even) { background-color: #ffffff; }
+  .td-with-action-cell{
+   display: flex;
+   
+   }
+   .responsive-table td:last-child {
+      width: 100%;
+      max-width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      padding-right: 1em;
+      font-size: 22px;
+      padding-left: 0.5em;
+      padding-top: 0.5em;
+      padding-bottom: 0.5em;
+   }
+   
+
+
+}
